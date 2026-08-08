@@ -1,0 +1,122 @@
+﻿@model List<Check_in_Monitoring_System.Models.AttendeeVisit>
+
+<h2 class="mb-4">🎟️ Attendee Monitoring Dashboard</h2>
+
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <h3>@Model.Count()</h3>
+            <p>Total Visitors</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <h3>@Model.Count(x => x.Status == "Present")</h3>
+            <p>Currently Inside</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <h3>@Model.Count(x => x.Status == "Left Event")</h3>
+            <p>Checked Out</p>
+        </div>
+    </div>
+
+</div>
+
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Search attendee..."
+               value="@Context.Request.Query["search"]" />
+        <button class="btn btn-glow">Search</button>
+    </div>
+</form>
+
+
+<div class="mb-3">
+    <a href="/Attendee/Create" class="btn btn-success">➕ Add Attendee</a>
+</div>
+
+
+<div class="glass-card">
+
+    <table class="table table-hover align-middle text-center text-white">
+
+        <thead style="background: rgba(0,0,0,0.4);">
+            <tr>
+                <th>Ticket #</th>
+                <th>Name</th>
+                <th>Organization</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        🚫 No attendees found
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TicketNumber</td>
+                        <td>@item.FirstName @item.LastName</td>
+                        <td>@item.Organization</td>
+
+                        <td>
+                            @item.CheckInTime.ToString("MMM dd, yyyy hh:mm tt")
+                        </td>
+
+                        <td>
+                            @(item.CheckOutTime != null
+                                                ? item.CheckOutTime.Value.ToString("MMM dd, yyyy hh:mm tt")
+                                                : "-")
+                </td>
+
+                        <td>
+                    @if (item.Status == "Present")
+                            {
+                                <span class="badge bg-success">Present</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Left Event</span>
+                            }
+                        </td>
+
+                     
+                        <td>
+                            <a href="/Attendee/Details/@item.Id" class="btn btn-info btn-sm">View</a>
+                            <a href="/Attendee/Edit/@item.Id" class="btn btn-warning btn-sm">Edit</a>
+
+                            @if (item.Status == "Present")
+                            {
+                                <a href="/Attendee/CheckOut/@item.Id" class="btn btn-danger btn-sm">
+                                    Check Out
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

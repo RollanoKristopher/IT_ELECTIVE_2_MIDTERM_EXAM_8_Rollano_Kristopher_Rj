@@ -1,0 +1,58 @@
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* GLASS CARD */
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* SEARCH BAR */
+.glass-input {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+}
+
+    .glass-input::placeholder {
+        color: #ccc;
+    }
+
+/* TABLE */
+.glass-table {
+    color: white;
+}
+
+    .glass-table thead {
+        background: rgba(255,255,255,0.1);
+    }
+
+/* BUTTON GLOW */
+.btn-glow {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+    color: white;
+    box-shadow: 0 0 10px rgba(0,114,255,0.7);
+}
+
+    .btn-glow:hover {
+        transform: scale(1.05);
+    }
+
+/* STATUS BADGES */
+.badge-present {
+    background: #28a745;
+}
+
+.badge-left {
+    background: #dc3545;
+}

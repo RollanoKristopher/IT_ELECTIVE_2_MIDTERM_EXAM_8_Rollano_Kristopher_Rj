@@ -1,0 +1,171 @@
+﻿@model Check_in_Monitoring_System.Models.AttendeeVisit
+
+@{
+    ViewData["Title"] = "Edit Attendee";
+}
+
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        color: #ffffff;
+    }
+
+    .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #ffffff !important;
+        border-radius: 10px;
+        padding: 10px 15px;
+    }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #0dcaf0;
+            color: #ffffff !important;
+            box-shadow: 0 0 10px rgba(13, 202, 240, 0.5);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+    .input-group-text {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        border-radius: 10px 0 0 10px;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 202, 240, 0.4);
+            color: white;
+        }
+
+    .btn-outline-glass {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        border-radius: 10px;
+        padding: 12px 24px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+</style>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-4 p-md-5">
+
+         
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                    <div class="me-3 fs-1 text-info">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <div>
+                        <h2 class="fw-bold mb-0">Edit Attendee Information</h2>
+                        <p class="text-white-50 mb-0 small">Update registration record details</p>
+                    </div>
+                </div>
+
+        
+                <form asp-action="Edit" method="post">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+
+                        
+                        <div class="col-md-6">
+                            <label class="form-label small text-white-50">First Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input asp-for="FirstName" class="form-control" placeholder="First Name" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small text-white-50">Last Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input asp-for="LastName" class="form-control" placeholder="Last Name" required />
+                            </div>
+                        </div>
+
+                
+                        <div class="col-md-6">
+                            <label class="form-label small text-white-50">Organization / Company</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-building"></i></span>
+                                <input asp-for="Organization" class="form-control" placeholder="Organization" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small text-white-50">Event / Session</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                                <input asp-for="EventName" class="form-control" placeholder="Event Name" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small text-white-50">Contact Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                <input asp-for="ContactNumber" class="form-control" placeholder="Contact Number" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small text-white-50">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="Email Address" />
+                            </div>
+                        </div>
+
+                   
+                        <div class="col-12">
+                            <label class="form-label small text-white-50">Notes / Remarks</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional details or special tags..."></textarea>
+                        </div>
+
+                    </div>
+
+                    
+                    <div class="d-flex gap-2 justify-content-end mt-4 pt-3 border-top border-secondary border-opacity-25">
+                        <a asp-action="Index" class="btn btn-outline-glass text-decoration-none">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-gradient">
+                            <i class="bi bi-floppy-fill me-1"></i> Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
